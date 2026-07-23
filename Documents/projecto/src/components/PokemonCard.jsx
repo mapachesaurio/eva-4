@@ -1,50 +1,45 @@
 import { useNavigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 
-// Mapa de colores para cada tipo de Pokémon
-const TYPE_COLORS = {
-  normal: '#A8A77A', fire: '#EE8130', water: '#6390F0',
-  electric: '#F7D02C', grass: '#7AC74C', ice: '#96D9D6',
-  fighting: '#C22E28', poison: '#A33EA1', ground: '#E2BF65',
-  flying: '#A98FF3', psychic: '#F95587', bug: '#A6B91A',
-  rock: '#B6A136', ghost: '#735797', dragon: '#6F35FC',
-  dark: '#705746', steel: '#B7B7CE', fairy: '#D685AD',
+const DIET_COLORS = {
+  Carnivore: '#e74c3c',
+  Herbivore: '#27ae60',
+  Omnivore: '#f39c12',
 };
 
-/**
- * Tarjeta de Pokémon individual para el listado
- * Muestra imagen, nombre, tipos y botones de acción
- */
 const PokemonCard = ({ pokemon, isFavorite, onToggleFavorite }) => {
   const navigate = useNavigate();
-
-  const tipos = pokemon.types?.map((t) => t.type.name) || [];
 
   return (
     <div className="pokemon-card">
       <div className="card-image">
         <img
-          src={pokemon.sprites?.other?.['official-artwork']?.front_default
-            || pokemon.sprites?.front_default
-            || '/fallback.png'}
+          src={pokemon.image}
           alt={pokemon.name}
           loading="lazy"
+          onError={(e) => {
+            e.target.style.display = 'none';
+          }}
         />
       </div>
 
       <h3 className="card-name">{pokemon.name}</h3>
 
-      {/* Lista de tipos con color según el tipo */}
       <div className="card-types">
-        {tipos.map((tipo) => (
-          <span
-            key={tipo}
-            className="type-badge"
-            style={{ backgroundColor: TYPE_COLORS[tipo] || '#999' }}
-          >
-            {tipo}
-          </span>
-        ))}
+        <span
+          className="type-badge"
+          style={{ backgroundColor: DIET_COLORS[pokemon.diet] || '#999' }}
+        >
+          {pokemon.diet}
+        </span>
+        <span className="type-badge habitat-badge">
+          {pokemon.habitat}
+        </span>
+      </div>
+
+      <div className="card-traits">
+        {pokemon.rideable && <span className="trait">Montable</span>}
+        {pokemon.tameable && <span className="trait">Domable</span>}
       </div>
 
       <div className="card-actions">
@@ -70,8 +65,11 @@ PokemonCard.propTypes = {
   pokemon: PropTypes.shape({
     id: PropTypes.number,
     name: PropTypes.string,
-    types: PropTypes.array,
-    sprites: PropTypes.object,
+    diet: PropTypes.string,
+    habitat: PropTypes.string,
+    rideable: PropTypes.bool,
+    tameable: PropTypes.bool,
+    image: PropTypes.string,
   }).isRequired,
   isFavorite: PropTypes.bool.isRequired,
   onToggleFavorite: PropTypes.func.isRequired,

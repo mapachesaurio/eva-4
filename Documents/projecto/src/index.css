@@ -1,36 +1,33 @@
-/* === VARIABLES CSS (Tema Claro por defecto) === */
 :root {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f0f0f0;
+  --bg-primary: #f5f0e8;
+  --bg-secondary: #e8e0d0;
   --bg-card: #ffffff;
-  --text-primary: #1a1a1a;
-  --text-secondary: #666666;
-  --accent: #e63946;
-  --accent-hover: #c1121f;
-  --border: #e0e0e0;
-  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --text-primary: #2c1810;
+  --text-secondary: #6b5a4e;
+  --accent: #d4a017;
+  --accent-hover: #b8860b;
+  --border: #d4c4a8;
+  --shadow: 0 2px 8px rgba(44, 24, 16, 0.12);
   --radius: 12px;
-  --navbar-bg: #1a1a2e;
-  --navbar-text: #ffffff;
+  --navbar-bg: #1a3a2a;
+  --navbar-text: #f5f0e8;
   --type-text: #ffffff;
 }
 
-/* === VARIABLES CSS (Tema Oscuro) === */
 [data-theme='dark'] {
-  --bg-primary: #121212;
-  --bg-secondary: #1e1e1e;
-  --bg-card: #2a2a2a;
-  --text-primary: #e0e0e0;
-  --text-secondary: #a0a0a0;
-  --accent: #ff6b6b;
-  --accent-hover: #ff5252;
-  --border: #333333;
-  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --navbar-bg: #0f0f1a;
-  --navbar-text: #e0e0e0;
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2a2520;
+  --bg-card: #332e28;
+  --text-primary: #e8e0d0;
+  --text-secondary: #a09080;
+  --accent: #d4a017;
+  --accent-hover: #f0c040;
+  --border: #4a4035;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --navbar-bg: #0d1f15;
+  --navbar-text: #e8e0d0;
 }
 
-/* === RESET Y ESTILOS BASE === */
 * {
   margin: 0;
   padding: 0;
@@ -51,7 +48,6 @@ body {
   flex-direction: column;
 }
 
-/* === BARRA DE NAVEGACIÓN === */
 .navbar {
   background-color: var(--navbar-bg);
   color: var(--navbar-text);
@@ -68,7 +64,7 @@ body {
 .nav-brand {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--navbar-text);
+  color: var(--accent);
   text-decoration: none;
   letter-spacing: -0.5px;
 }
@@ -106,7 +102,6 @@ body {
   background: rgba(255, 255, 255, 0.25);
 }
 
-/* === CONTENEDOR PRINCIPAL === */
 .main-content {
   flex: 1;
   padding: 24px;
@@ -115,7 +110,6 @@ body {
   margin: 0 auto;
 }
 
-/* === GRID DE POKÉMON === */
 .pokemon-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -123,7 +117,6 @@ body {
   margin-top: 24px;
 }
 
-/* === TARJETA DE POKÉMON === */
 .pokemon-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -139,30 +132,32 @@ body {
 
 .pokemon-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 16px rgba(44, 24, 16, 0.2);
 }
 
 .card-image {
   background: var(--bg-secondary);
   border-radius: 8px;
-  padding: 12px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  overflow: hidden;
 }
 
 .card-image img {
   width: 120px;
   height: 120px;
   object-fit: contain;
-  image-rendering: auto;
 }
 
 .card-name {
   font-size: 1.1rem;
   font-weight: 600;
-  text-transform: capitalize;
   color: var(--text-primary);
 }
 
-/* === TIPOS === */
 .card-types {
   display: flex;
   gap: 6px;
@@ -180,7 +175,22 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* === BOTONES === */
+.card-traits {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.trait {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+
 .card-actions {
   display: flex;
   gap: 8px;
@@ -244,17 +254,6 @@ body {
   font-size: 1rem;
 }
 
-.btn-retry {
-  background-color: var(--accent);
-  color: white;
-  margin-top: 10px;
-}
-
-.btn-retry:hover {
-  background-color: var(--accent-hover);
-}
-
-/* === PÁGINA DE INICIO === */
 .page {
   animation: fadeIn 0.3s ease;
 }
@@ -267,7 +266,7 @@ body {
 .home-page h1 {
   text-align: center;
   font-size: 2.2rem;
-  color: var(--text-primary);
+  color: var(--accent);
   margin-bottom: 4px;
 }
 
@@ -290,7 +289,6 @@ body {
   font-style: italic;
 }
 
-/* === PÁGINA DE DETALLE === */
 .detail-page {
   max-width: 800px;
   margin: 0 auto;
@@ -316,8 +314,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
+.detail-image svg,
 .detail-image img {
   width: 180px;
   height: 180px;
@@ -333,49 +333,73 @@ body {
 
 .detail-info h1 {
   font-size: 1.8rem;
-  text-transform: capitalize;
   color: var(--text-primary);
   margin: 0;
 }
 
-.detail-id {
-  color: var(--text-secondary);
+.detail-nickname {
+  color: var(--accent);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 1.1rem;
 }
 
-.detail-types {
+.detail-badges {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
 
-.detail-measures {
-  display: flex;
-  gap: 24px;
-  margin: 8px 0;
-}
-
-.measure {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.measure-label {
+.detail-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
   font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.detail-badge.diet {
+  background: #e74c3c;
+  color: white;
+}
+
+.detail-badge.temperament {
+  background: #9b59b6;
+  color: white;
+}
+
+.detail-badge.habitat {
+  background: #3498db;
+  color: white;
+}
+
+.detail-traits {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trait-yes {
+  color: #27ae60;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.trait-no {
+  color: #e74c3c;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.saddle-info {
   color: var(--text-secondary);
-  text-transform: uppercase;
-  font-weight: 600;
+  font-size: 0.9rem;
 }
 
-.measure-value {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--text-primary);
+.detail-description {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
-/* === ESTADÍSTICAS === */
 .detail-stats {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -391,45 +415,36 @@ body {
   color: var(--text-primary);
 }
 
-.stat-row {
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.stat-item {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.stat-label {
-  width: 110px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-align: right;
-}
-
-.stat-value {
-  width: 40px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  text-align: center;
-}
-
-.stat-bar-container {
-  flex: 1;
-  height: 14px;
+  padding: 12px;
   background: var(--bg-secondary);
-  border-radius: 10px;
-  overflow: hidden;
+  border-radius: 8px;
 }
 
-.stat-bar {
-  height: 100%;
-  background: linear-gradient(90deg, #4ecdc4, #44b89d);
-  border-radius: 10px;
-  transition: width 0.6s ease;
+.stat-item .stat-label {
+  width: auto;
+  text-align: center;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
 }
 
-/* === NOTA PERSONAL === */
+.stat-item .stat-value {
+  width: auto;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
 .detail-note {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -470,7 +485,6 @@ body {
   font-style: italic;
 }
 
-/* === FAVORITE FORM === */
 .favorite-form {
   padding: 12px;
   border-top: 1px solid var(--border);
@@ -487,7 +501,6 @@ body {
   box-shadow: var(--shadow);
 }
 
-/* === PÁGINA DE FAVORITOS === */
 .favorites-page h1 {
   text-align: center;
   font-size: 2rem;
@@ -505,7 +518,6 @@ body {
   margin-bottom: 20px;
 }
 
-/* === SPINNER === */
 .spinner-container {
   display: flex;
   flex-direction: column;
@@ -533,7 +545,6 @@ body {
   font-weight: 500;
 }
 
-/* === ERROR === */
 .error-container {
   text-align: center;
   padding: 40px 20px;
@@ -554,7 +565,6 @@ body {
   font-weight: 500;
 }
 
-/* === RESPONSIVE: TABLET === */
 @media (max-width: 768px) {
   .main-content {
     padding: 16px;
@@ -576,18 +586,15 @@ body {
     height: 160px;
   }
 
+  .detail-image svg,
   .detail-image img {
     width: 140px;
     height: 140px;
   }
 
-  .detail-measures {
-    justify-content: center;
-  }
-
-  .stat-label {
-    width: 90px;
-    font-size: 0.8rem;
+  .stats-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
   }
 
   .navbar {
@@ -599,7 +606,6 @@ body {
   }
 }
 
-/* === RESPONSIVE: MÓVIL === */
 @media (max-width: 480px) {
   .pokemon-grid {
     grid-template-columns: 1fr;
@@ -623,17 +629,12 @@ body {
     padding: 16px;
   }
 
-  .stat-row {
-    flex-wrap: wrap;
-    gap: 6px;
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
   }
 
-  .stat-label {
-    width: auto;
-    text-align: left;
-    min-width: 80px;
-  }
-
+  .card-image svg,
   .card-image img {
     width: 100px;
     height: 100px;

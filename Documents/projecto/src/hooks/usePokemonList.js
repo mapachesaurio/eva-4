@@ -1,19 +1,15 @@
 import { useState, useEffect, useCallback } from 'react';
-import { getPokemonList, getPokemonDetail } from '../api/pokemonApi';
+import { getCreatureList } from '../api/pokemonApi';
 
 /**
- * Hook personalizado para obtener la lista paginada de Pokémon
- * Maneja los estados de loading, error y datos
+ * Hook personalizado para obtener la lista paginada de criaturas ARK
  */
 export const usePokemonList = () => {
-  const [pokemon, setPokemon] = useState([]);      // Lista acumulada de Pokémon con detalles
-  const [loading, setLoading] = useState(false);    // Estado de carga
-  const [error, setError] = useState(null);         // Estado de error
-  const [hasMore, setHasMore] = useState(true);     // Indica si hay más Pokémon por cargar
+  const [pokemon, setPokemon] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [hasMore, setHasMore] = useState(true);
 
-  /**
-   * Carga la siguiente página de Pokémon (20 por vez)
-   */
   const loadMore = useCallback(async () => {
     if (loading || !hasMore) return;
 
@@ -21,25 +17,16 @@ export const usePokemonList = () => {
     setError(null);
 
     try {
-      // Obtiene la lista de nombres/URLs desde la API
-      const offset = pokemon.length;
-      const data = await getPokemonList(offset, 20);
-
-      // Para cada Pokémon en la página actual, obtiene su detalle
-      const detailPromises = data.results.map((p) => getPokemonDetail(p.name));
-      const details = await Promise.all(detailPromises);
-
-      // Acumula los nuevos Pokémon a los ya existentes
-      setPokemon((prev) => [...prev, ...details]);
-      setHasMore(!!data.next);
+      const data = await getCreatureList(pokemon.length, 20);
+      setPokemon((prev) => [...prev, ...data.results]);
+      setHasMore(data.hasMore);
     } catch (err) {
-      setError(err.message || 'Error al cargar Pokémon');
+      setError(err.message || 'Error al cargar criaturas');
     } finally {
       setLoading(false);
     }
   }, [loading, hasMore, pokemon.length]);
 
-  // Carga inicial al montar el hook
   useEffect(() => {
     loadMore();
     // eslint-disable-next-line react-hooks/exhaustive-deps

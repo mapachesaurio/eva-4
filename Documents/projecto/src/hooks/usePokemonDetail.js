@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
-import { getPokemonDetail } from '../api/pokemonApi';
+import { getCreatureDetail } from '../api/pokemonApi';
 
 /**
- * Hook personalizado para obtener el detalle de un Pokémon por ID
- * @param {number} id - ID del Pokémon a consultar
+ * Hook personalizado para obtener el detalle de una criatura ARK por ID
  */
 export const usePokemonDetail = (id) => {
   const [pokemon, setPokemon] = useState(null);
@@ -18,10 +17,13 @@ export const usePokemonDetail = (id) => {
       setError(null);
 
       try {
-        const data = await getPokemonDetail(id);
+        const data = await getCreatureDetail(id);
+        if (!data) {
+          setError('Criatura no encontrada');
+        }
         setPokemon(data);
       } catch (err) {
-        setError(err.message || 'Error al cargar detalle del Pokémon');
+        setError(err.message || 'Error al cargar detalle');
       } finally {
         setLoading(false);
       }

@@ -1,30 +1,29 @@
-import axios from 'axios';
-
-// Instancia de axios con la URL base de la API de Pokémon
-const api = axios.create({
-  baseURL: 'https://pokeapi.co/api/v2',
-  timeout: 10000,
-});
+import creatures from '../data/creatures.json';
 
 /**
- * Obtiene un listado paginado de Pokémon
+ * Obtiene un listado paginado de criaturas ARK
  * @param {number} offset - Número de registros a saltar
- * @param {number} limit - Cantidad de Pokémon por página
- * @returns {Promise<{results: Array, next: string|null, previous: string|null}>}
+ * @param {number} limit - Cantidad de criaturas por página
+ * @returns {Promise<{results: Array, hasMore: boolean}>}
  */
-export const getPokemonList = async (offset = 0, limit = 20) => {
-  const response = await api.get('/pokemon', { params: { offset, limit } });
-  return response.data;
+export const getCreatureList = async (offset = 0, limit = 20) => {
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  const results = creatures.slice(offset, offset + limit);
+  return {
+    results,
+    hasMore: offset + limit < creatures.length,
+  };
 };
 
 /**
- * Obtiene el detalle completo de un Pokémon por ID o nombre
- * @param {number|string} id - ID o nombre del Pokémon
- * @returns {Promise<Object>}
+ * Obtiene el detalle completo de una criatura ARK por ID
+ * @param {number} id - ID de la criatura
+ * * @returns {Promise<Object|null>}
  */
-export const getPokemonDetail = async (id) => {
-  const response = await api.get(`/pokemon/${id}`);
-  return response.data;
+export const getCreatureDetail = async (id) => {
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  return creatures.find((c) => c.id === Number(id)) || null;
 };
 
-export default api;
+export const getPokemonList = getCreatureList;
+export const getPokemonDetail = getCreatureDetail;
